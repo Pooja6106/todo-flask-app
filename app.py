@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 
@@ -76,8 +77,10 @@ def delete(Sno):
 
 
 # Create all tables in the correct context
+
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-    print("✅ Database and tables created successfully!")
-    app.run(host='0.0.0.0', port=5000)
+    port = int(os.environ.get("PORT", 5000))  # ✅ Render gives PORT dynamically
+    app.run(host="0.0.0.0", port=port, debug=True)
